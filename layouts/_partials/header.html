@@ -74,6 +74,10 @@
 
       if (!header || !activeCategory || !topicNavigation || !menu) return;
 
+      if (menu.lastElementChild?.querySelector("a") === activeCategory) {
+        localStorage.removeItem("menu-scroll-position");
+      }
+
       const updateTopicNavigationPosition = () => {
         const categoryBounds = activeCategory.getBoundingClientRect();
         const topicWidth = topicNavigation.getBoundingClientRect().width;
@@ -82,19 +86,8 @@
         topicNavigation.style.left = `${left}px`;
       };
 
-      const revealActiveCategory = () => {
-        const menuBounds = menu.getBoundingClientRect();
-        const categoryBounds = activeCategory.getBoundingClientRect();
-
-        if (categoryBounds.left < menuBounds.left || categoryBounds.right > menuBounds.right) {
-          activeCategory.scrollIntoView({ block: "nearest", inline: "center" });
-        }
-
-        updateTopicNavigationPosition();
-      };
-
-      requestAnimationFrame(revealActiveCategory);
-      window.addEventListener("load", revealActiveCategory, { once: true });
+      requestAnimationFrame(updateTopicNavigationPosition);
+      window.addEventListener("load", updateTopicNavigationPosition, { once: true });
       menu?.addEventListener("scroll", updateTopicNavigationPosition, { passive: true });
       window.addEventListener("resize", updateTopicNavigationPosition, { passive: true });
       document.fonts?.ready.then(updateTopicNavigationPosition);
