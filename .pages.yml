@@ -15,6 +15,7 @@ content:
         order: asc
     fields:
       - { name: title, label: Title, type: string, required: true }
+      - { name: body, label: Volume Content, type: rich-text }
       - { name: draft, label: Draft, type: boolean }
       - name: cover
         label: Banner Image
@@ -22,7 +23,6 @@ content:
         fields:
           - { name: image, label: Image, type: image }
           - { name: caption, label: Caption, type: string }
-      - { name: body, label: Volume Content, type: rich-text }
       - name: chapters
         label: Chapters (display order)
         type: reference
@@ -46,10 +46,6 @@ content:
         order: asc
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: draft, label: Draft, type: boolean }
-      - { name: body, label: Chapter Content, type: rich-text }
-      - { name: url, label: URL, type: string }
-      - { name: order, label: Order in Volume, type: number, readonly: true }
       - name: volume
         label: Volume
         type: reference
@@ -58,6 +54,8 @@ content:
           collection: volumes
           value: "{path}"
           label: "{title}"
+      - { name: body, label: Chapter Content, type: rich-text }
+      - { name: draft, label: Draft, type: boolean }
       - name: cards
         label: Cards (display order)
         type: reference
@@ -66,6 +64,8 @@ content:
           collection: cards
           value: "{path}"
           label: "{title}"
+      - { name: url, label: URL, type: string }
+      - { name: order, label: Order in Volume, type: number, readonly: true }
   - name: cards
     label: Cards
     type: collection
@@ -81,7 +81,7 @@ content:
         order: asc
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: draft, label: Draft, type: boolean }
+      - { name: hide_title, label: Hide Title, type: boolean, default: false }
       - name: chapter
         label: Chapter
         type: reference
@@ -90,8 +90,6 @@ content:
           collection: chapters
           value: "{path}"
           label: "{title}"
-      - { name: order, label: Order in Chapter, type: number, readonly: true }
-      - { name: hide_title, label: Hide Title, type: boolean, default: false }
       - name: images
         label: Images
         type: image
@@ -99,6 +97,8 @@ content:
           multiple: true
           unique: true
       - { name: body, label: Card Content, type: rich-text }
+      - { name: draft, label: Draft, type: boolean }
+      - { name: order, label: Order in Chapter, type: number, readonly: true }
   - name: home
     label: Home Page
     type: file
