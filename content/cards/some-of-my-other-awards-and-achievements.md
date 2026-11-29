@@ -3,7 +3,7 @@ title: Some of my other awards and achievements
 draft: false
 chapter: content/chapters/awards.md
 hide_title: false
-order: 2
+order: 6
 ---
 ## 2024
 

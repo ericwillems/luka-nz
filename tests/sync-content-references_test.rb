@@ -7,18 +7,23 @@ require "yaml"
 
 class SyncContentReferencesTest < Minitest::Test
   SCRIPT = File.expand_path("../scripts/sync-content-references.rb", __dir__)
+  HOME = "content/_index.md"
   VOLUME = "content/volumes/sport.md"
+  SECOND_VOLUME = "content/volumes/about.md"
   FIRST_CHAPTER = "content/chapters/first.md"
   SECOND_CHAPTER = "content/chapters/second.md"
+  THIRD_CHAPTER = "content/chapters/third.md"
   FIRST_CARD = "content/cards/first.md"
   SECOND_CARD = "content/cards/second.md"
+  THIRD_CARD = "content/cards/third.md"
 
   def setup
     @directory = Dir.mktmpdir
     run_git("init", "-q")
     run_git("config", "user.name", "Test")
     run_git("config", "user.email", "test@example.com")
-    write_page(VOLUME, "title" => "Sport", "chapters" => [FIRST_CHAPTER])
+    write_page(HOME, "title" => "Home")
+    write_page(VOLUME, "title" => "Sport", "chapters" => [FIRST_CHAPTER], "order" => 1)
     write_page(
       FIRST_CHAPTER,
       "title" => "First",
@@ -101,6 +106,80 @@ class SyncContentReferencesTest < Minitest::Test
 
     assert_equal 1, read_page(SECOND_CHAPTER)["order"]
     assert_equal 2, read_page(FIRST_CHAPTER)["order"]
+  end
+
+  def test_home_volume_order_drives_global_chapter_and_card_orders
+    write_page(
+      VOLUME,
+      "title" => "Sport",
+      "chapters" => [FIRST_CHAPTER],
+      "order" => 2
+    )
+    write_page(
+      SECOND_VOLUME,
+      "title" => "About",
+      "chapters" => [SECOND_CHAPTER, THIRD_CHAPTER],
+      "order" => 1
+    )
+    write_page(
+      SECOND_CHAPTER,
+      "title" => "Second",
+      "volume" => SECOND_VOLUME,
+      "cards" => [SECOND_CARD]
+    )
+    write_page(
+      THIRD_CHAPTER,
+      "title" => "Third",
+      "volume" => SECOND_VOLUME,
+      "cards" => [THIRD_CARD]
+    )
+    write_page(SECOND_CARD, "title" => "Second card", "chapter" => SECOND_CHAPTER)
+    write_page(THIRD_CARD, "title" => "Third card", "chapter" => THIRD_CHAPTER)
+    commit
+
+    run_sync
+
+    assert_equal [SECOND_VOLUME, VOLUME], read_page(HOME)["volumes"]
+    assert_equal 1, read_page(SECOND_VOLUME)["order"]
+    assert_equal 2, read_page(VOLUME)["order"]
+    assert_equal 1, read_page(SECOND_CHAPTER)["order"]
+    assert_equal 2, read_page(THIRD_CHAPTER)["order"]
+    assert_equal 3, read_page(FIRST_CHAPTER)["order"]
+    assert_equal 1, read_page(SECOND_CARD)["order"]
+    assert_equal 2, read_page(THIRD_CARD)["order"]
+    assert_equal 3, read_page(FIRST_CARD)["order"]
+
+    write_page(HOME, "title" => "Home", "volumes" => [VOLUME, SECOND_VOLUME])
+    commit
+    run_sync
+
+    assert_equal 1, read_page(VOLUME)["order"]
+    assert_equal 2, read_page(SECOND_VOLUME)["order"]
+    assert_equal 1, read_page(FIRST_CHAPTER)["order"]
+    assert_equal 2, read_page(SECOND_CHAPTER)["order"]
+    assert_equal 3, read_page(THIRD_CHAPTER)["order"]
+    assert_equal 1, read_page(FIRST_CARD)["order"]
+    assert_equal 2, read_page(SECOND_CARD)["order"]
+    assert_equal 3, read_page(THIRD_CARD)["order"]
+  end
+
+  def test_new_and_deleted_volumes_update_home_navigation_order
+    run_sync
+    write_page(SECOND_VOLUME, "title" => "About")
+    commit
+
+    run_sync
+
+    assert_equal [SECOND_VOLUME, VOLUME], read_page(HOME)["volumes"]
+    assert_equal 1, read_page(SECOND_VOLUME)["order"]
+    assert_equal 2, read_page(VOLUME)["order"]
+
+    File.delete(File.join(@directory, SECOND_VOLUME))
+    commit
+    run_sync
+
+    assert_equal [VOLUME], read_page(HOME)["volumes"]
+    assert_equal 1, read_page(VOLUME)["order"]
   end
 
   private

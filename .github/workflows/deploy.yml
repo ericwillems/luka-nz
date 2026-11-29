@@ -37,10 +37,10 @@ jobs:
         if: github.event_name == 'push'
         run: |
           ruby scripts/sync-content-references.rb
-          if ! git diff --quiet -- content/volumes content/chapters content/cards; then
+          if ! git diff --quiet -- content/_index.md content/volumes content/chapters content/cards; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add content/volumes content/chapters content/cards
+            git add content/_index.md content/volumes content/chapters content/cards
             git commit -m "Sync ordered content references" \
               -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
             git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"

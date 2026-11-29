@@ -2,7 +2,7 @@
 title: Southern Woods Nursery
 draft: false
 chapter: content/chapters/work-experience.md
-order: 3
+order: 4
 hide_title: false
 images:
   - "/images/work-experience/work-experience-02.jpg"

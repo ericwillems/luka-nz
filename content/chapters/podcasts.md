@@ -3,7 +3,7 @@ title: Podcasts
 url: "/podcasts/"
 volume: content/volumes/media.md
 draft: false
-order: 2
+order: 12
 ---
 ## Podcast
 

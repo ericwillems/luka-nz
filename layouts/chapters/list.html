@@ -6,7 +6,7 @@
   {{- end }}
 </header>
 
-{{- range sort .RegularPages "Weight" "asc" }}
+{{- range sort .RegularPages "Params.order" "asc" }}
 <article class="post-entry">
   {{- with .Params.cover.image }}
     {{- $src := partial "image-src.html" . }}

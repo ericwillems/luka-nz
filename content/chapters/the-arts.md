@@ -3,7 +3,7 @@ title: The Arts
 url: "/the-arts/"
 volume: content/volumes/interests.md
 draft: false
-order: 2
+order: 10
 ---
 I am a great lover of all the Arts including music, dance, drama and theatre arts. I also like architecture around the world.
 

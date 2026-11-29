@@ -2,7 +2,7 @@
 title: Hotel Elms - Papanui
 draft: false
 chapter: content/chapters/work-experience.md
-order: 2
+order: 3
 hide_title: false
 images:
   - "/images/work-experience/work-experience-03.jpg"

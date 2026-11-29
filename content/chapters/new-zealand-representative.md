@@ -8,5 +8,5 @@ cards:
   - content/cards/first-national-and-international-s18-swimming-representative-for-nz.md
   - content/cards/nzoceania-record-holder.md
   - content/cards/swimmer.md
-order: 1
+order: 5
 ---

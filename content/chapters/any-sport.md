@@ -5,7 +5,7 @@ url: "/any-sport/"
 volume: content/volumes/sport.md
 cards:
   - content/cards/any-sport.md
-order: 2
+order: 6
 ---
 # **I'll try any sport**
 

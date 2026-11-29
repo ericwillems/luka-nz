@@ -3,7 +3,7 @@ title: Discover The World
 url: "/discover-the-world/"
 volume: content/volumes/travel.md
 draft: false
-order: 1
+order: 13
 ---
 ## European adventures
 

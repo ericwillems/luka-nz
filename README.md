@@ -86,12 +86,13 @@ nano content/cards/my-card.md
 ### PagesCMS UI
 
 1. Log in to the PagesCMS dashboard.
-2. Use **Volumes** for top-level navigation entries. Each volume can have a banner and an ordered list of chapters.
-3. Use **Chapters** to add chapter content, select its volume, and set the ordered cards to display.
-4. Use **Cards** to add content to a chapter. Cards have a title, body, optional title hiding, and a multi-image field.
-5. Publish the change; PagesCMS commits it to Git.
+2. On the **Home Page**, arrange the **Volumes (navigation order)** list.
+3. Use **Volumes** for top-level navigation entries. Each volume can have a banner and an ordered list of chapters.
+4. Use **Chapters** to add chapter content, select its volume, and set the ordered cards to display.
+5. Use **Cards** to add content to a chapter. Cards have a title, body, optional title hiding, and a multi-image field.
+6. Publish the change; PagesCMS commits it to Git.
 
-On pushes to `main`, the deployment workflow synchronizes chapter/card references from each entry's selected parent. New entries are inserted at the top, deleted or reassigned entries are removed from the old parent, and read-only order values are updated for the collection views.
+On pushes to `main`, the deployment workflow synchronizes the home page's volume list and chapter/card references from each entry's selected parent. New entries are inserted at the top, deleted or reassigned entries are removed from the old parent, and read-only site-order values are updated for all three collection views.
 
 ## Development
 
@@ -140,15 +141,15 @@ The homepage is `content/_index.md` and is editable as the **Home Page** file in
 
 ### Volumes
 
-Volumes live in `content/volumes/` and represent top-level navigation. Each volume can have a banner, navigation order, and an ordered list of chapters. Volume pages render chapter navigation as anchor links to each chapter further down the page.
+Volumes live in `content/volumes/` and represent top-level navigation. Their order in the Home Page's **Volumes (navigation order)** reference list controls navigation order. Each volume also has a banner and an ordered list of chapters. The read-only `order` field is derived from the home-page list. Volume pages render chapter navigation as anchor links to each chapter further down the page.
 
 ### Chapters
 
-Chapters live in `content/chapters/`. Each chapter belongs to one volume via the `volume` field and has an ordered `cards` reference list. All assigned cards appear on volume and standalone chapter pages. The Chapters CMS view is sorted by volume and displays each chapter's order within that volume.
+Chapters live in `content/chapters/`. Each chapter belongs to one volume via the `volume` field and has an ordered `cards` reference list. All assigned cards appear on volume and standalone chapter pages. The read-only `order` field is a unique site-wide sequence, following the Home Page's volume order and each volume's chapter order. The Chapters CMS view and archive page are sorted by this site order.
 
 ### Cards
 
-Cards live in `content/cards/` and use a `chapter` reference to associate them with a chapter. The Cards CMS view is sorted by chapter and displays each card's order within that chapter. Use the card body for prose and the `images` field for multiple images. Cards without images use a full-width text layout; cards with one image use a one-third-width column; cards with multiple images use a full-width collage followed by the title and body. Card text over 80 words when images are present, or 160 words without images, is previewed to a sentence boundary with a **Read more** link on volume and chapter pages; a card's own page shows its full content at full width. Set `hide_title: true` to omit a card's title from its display.
+Cards live in `content/cards/` and use a `chapter` reference to associate them with a chapter. Their read-only `order` field is a unique site-wide sequence, following volume order, chapter order, and each chapter's card order. The Cards CMS view and archive page are sorted by this site order. Use the card body for prose and the `images` field for multiple images. Cards without images use a full-width text layout; cards with one image use a one-third-width column; cards with multiple images use a full-width collage followed by the title and body. Card text over 80 words when images are present, or 160 words without images, is previewed to a sentence boundary with a **Read more** link on volume and chapter pages; a card's own page shows its full content at full width. Set `hide_title: true` to omit a card's title from its display.
 
 ## Configuration
 
@@ -235,7 +236,7 @@ images:
 Card body text goes here.
 ```
 
-Cards do not need a date. The chapter's ordered card references control their position and are synchronized automatically on pushes to `main`.
+Cards do not need a date. The Home Page's volume list and each volume/chapter's ordered child references control their site position. Read-only `order` values are synchronized automatically on pushes to `main`.
 
 ### Draft vs Published
 

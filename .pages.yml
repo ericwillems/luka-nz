@@ -22,7 +22,6 @@ content:
         type: object
         fields:
           - { name: image, label: Image, type: image }
-          - { name: caption, label: Caption, type: string }
       - name: chapters
         label: Chapters (display order)
         type: reference
@@ -32,7 +31,7 @@ content:
           value: "{path}"
           label: "{title}"
       - { name: url, label: URL, type: string }
-      - { name: order, label: Navigation Order, type: number }
+      - { name: order, label: Site Order, type: number, readonly: true }
   - name: chapters
     label: Chapters
     type: collection
@@ -40,9 +39,9 @@ content:
     exclude: ["_index.md"]
     view:
       fields: [ title, volume, order, draft ]
-      sort: [ volume, order ]
+      sort: [ order ]
       default:
-        sort: volume
+        sort: order
         order: asc
     fields:
       - { name: title, label: Title, type: string, required: true }
@@ -65,7 +64,7 @@ content:
           value: "{path}"
           label: "{title}"
       - { name: url, label: URL, type: string }
-      - { name: order, label: Order in Volume, type: number, readonly: true }
+      - { name: order, label: Site Order, type: number, readonly: true }
   - name: cards
     label: Cards
     type: collection
@@ -75,9 +74,9 @@ content:
     view:
       primary: title
       fields: [ title, chapter, order, draft ]
-      sort: [ chapter, order ]
+      sort: [ order ]
       default:
-        sort: chapter
+        sort: order
         order: asc
     fields:
       - { name: title, label: Title, type: string, required: true }
@@ -98,16 +97,24 @@ content:
           unique: true
       - { name: body, label: Card Content, type: rich-text }
       - { name: draft, label: Draft, type: boolean }
-      - { name: order, label: Order in Chapter, type: number, readonly: true }
+      - { name: order, label: Site Order, type: number, readonly: true }
   - name: home
     label: Home Page
     type: file
     path: content/_index.md
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: draft, label: Draft, type: boolean }
       - { name: description, label: Description, type: string }
       - { name: body, label: Body, type: rich-text }
+      - { name: draft, label: Draft, type: boolean }
+      - name: volumes
+        label: Volumes (navigation order)
+        type: reference
+        list: true
+        options:
+          collection: volumes
+          value: "{path}"
+          label: "{title}"
       - name: cover
         label: Banner Image
         type: object

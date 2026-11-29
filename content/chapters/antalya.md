@@ -3,7 +3,7 @@ title: Antalya
 url: "/antalya/"
 volume: content/volumes/sport.md
 draft: false
-order: 3
+order: 7
 ---
 ## 11th Down Syndrome Swimming World Championships
 

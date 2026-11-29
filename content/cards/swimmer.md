@@ -9,7 +9,7 @@ images:
   - "/images/sport/sport-05.jpg"
   - "/images/sport/sport-04.jpg"
   - "/images/sport/sport-03.jpg"
-order: 4
+order: 14
 ---
 Some more text on the boat picture. Some more text on the boat picture. Some more text on the boat picture. Some more text on the boat picture.
 

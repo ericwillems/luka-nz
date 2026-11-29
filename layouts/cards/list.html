@@ -3,7 +3,7 @@
   <h1>{{ .Title }}</h1>
 </header>
 <section class="topic-posts" aria-label="Cards">
-  {{- range sort .RegularPages "Title" "asc" }}
+  {{- range sort .RegularPages "Params.order" "asc" }}
     {{- partial "card.html" (dict "Page" . "Heading" "h2") }}
   {{- end }}
 </section>
