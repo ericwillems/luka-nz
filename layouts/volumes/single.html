@@ -1,4 +1,5 @@
 {{- define "main" }}
+{{- $volumeContent := .Content -}}
 <article class="category-page">
   {{- $dominantColor := "" -}}
   <header class="category-hero">
@@ -12,12 +13,12 @@
     </div>
   </header>
 
-  {{- with .Content }}
+  {{- with $volumeContent }}
   <div class="topic-introduction md-content">{{ . }}</div>
   {{- end }}
 
   {{- with .Params.chapters }}
-  <section class="category-related-topics">
+  <section class="category-related-topics{{ if $volumeContent }} category-related-topics--starts-highlighted{{ end }}"{{ with $dominantColor }} style="--hero-color: {{ . }};"{{ end }}>
     {{- range . }}
       {{- $slug := partial "content-ref.html" . }}
       {{- with site.GetPage (printf "chapters/%s.md" $slug) }}
